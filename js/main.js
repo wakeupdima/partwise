@@ -77,9 +77,42 @@
   var success = $("#success"), status = $("#form-status");
   var listMode = false;
 
-  // MPN: letters/digits groups joined by - . / and containing a digit, e.g. SPBW06F-12, DDR-60G-24
-  var MPN = /^(?=.*\d)[A-Z0-9]{2,}(?:[-./][A-Z0-9]+)+$/i;
+  // Any manufacturer part number format is accepted (LM317T, STM32F103C8T6, SPBW06F-12, 2N2222A).
+  // Only values that cannot be a part number are blocked: under 3 characters, no letters/digits, or absurdly long.
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var TUBE = 14;
+  function partOk(v) { return v.length >= 3 && v.length <= 40 && /[A-Z0-9]/i.test(v); }
+  function partMsg(vals) {
+    if (!vals.length) return "Enter a part number, e.g. LM317T or SPBW06F-12.";
+    var bad = vals.filter(function (v) { return !partOk(v); });
+    if (!bad.length) return "";
+    return (vals.length > 1 ? "Check " + bad.join(", ") + ": " : "") + "Too short for a part number. Use at least 3 characters, e.g. LM317T or SPBW06F-12.";
+  }
+  function qtyNum(v) { return v.replace(/[\s,'’_]/g, ""); }
+  function qtyMsg(v) {
+    v = qtyNum(v);
+    if (!v) return "Enter a quantity, e.g. 140.";
+    if (!/^\d+$/.test(v) || +v < 1) return "Enter a whole number of units, e.g. 140.";
+    return "";
+  }
+  function emailMsg(v) {
+    v = v.trim();
+    if (!v) return "Enter your email.";
+    if (!EMAIL.test(v)) return "Check the email, e.g. you@company.com.";
+    return "";
+  }
+  function tubeHint(v) {
+    v = qtyNum(v);
+    if (!/^\d+$/.test(v) || +v < 1) return "Supplied in factory tubes of " + TUBE + " pcs.";
+    var n = +v, t = Math.floor(n / TUBE);
+    if (n % TUBE === 0) return n + " pcs = " + t + " factory tube" + (t === 1 ? "" : "s") + " of " + TUBE + ".";
+    var up = (t + 1) * TUBE;
+    return "Supplied in tubes of " + TUBE + ". Nearest full tubes: " + (t ? t * TUBE + " or " : "") + up + " pcs. The quote confirms packing.";
+  }
+  function newRef() {
+    var d = new Date();
+    return "PW-" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "-" + String(Math.floor(1000 + Math.random() * 9000));
+  }
 
   function setError(input, el, msg) {
     if (msg) { el.textContent = msg; el.hidden = false; input.setAttribute("aria-invalid", "true"); }
@@ -89,26 +122,11 @@
     if (listMode) return partList.value.split(/[\n,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
     return $$("input", partsBox).map(function (i) { return i.value.trim(); }).filter(Boolean);
   }
-  function validatePart() {
-    var vals = partValues();
-    var input = listMode ? partList : part;
-    if (!vals.length) { setError(input, partErr, "Enter a part number. Example: SPBW06F-12."); return false; }
-    var bad = vals.filter(function (v) { return !MPN.test(v); });
-    if (bad.length) { setError(input, partErr, "Check the part number" + (vals.length > 1 ? " (" + bad.join(", ") + ")" : "") + ". Example: SPBW06F-12."); return false; }
-    setError(input, partErr, ""); return true;
-  }
-  function validateQty() {
-    var v = qty.value.replace(/\s/g, "");
-    if (!v) { setError(qty, qtyErr, "Enter a quantity."); return false; }
-    if (!/^\d+$/.test(v) || +v < 1) { setError(qty, qtyErr, "Enter a whole number of units, e.g. 140."); return false; }
-    setError(qty, qtyErr, ""); return true;
-  }
-  function validateEmail() {
-    var v = email.value.trim();
-    if (!v) { setError(email, emailErr, "Enter your email."); return false; }
-    if (!EMAIL.test(v)) { setError(email, emailErr, "Check the email. Example: you@company.com."); return false; }
-    setError(email, emailErr, ""); return true;
-  }
+  function validatePart() { var m = partMsg(partValues()); setError(listMode ? partList : part, partErr, m); return !m; }
+  function validateQty() { var m = qtyMsg(qty.value); setError(qty, qtyErr, m); return !m; }
+  function validateEmail() { var m = emailMsg(email.value); setError(email, emailErr, m); return !m; }
+  var qtyHelper = $("#qty-helper");
+  qty.addEventListener("input", function () { qtyHelper.textContent = tubeHint(qty.value); });
   // Inline errors appear after submit or on leaving a field (as on board 276:5497)
   var touched = {};
   [[part, validatePart], [partList, validatePart], [qty, validateQty], [email, validateEmail]].forEach(function (p) {
@@ -152,16 +170,17 @@
     submitLabel.textContent = "Sending…";
     status.textContent = "Sending your enquiry…";
     var parts = partValues().map(function (s) { return s.toUpperCase(); });
-    var q = qty.value.replace(/\s/g, ""), mail = email.value.trim();
+    var q = qtyNum(qty.value), mail = email.value.trim();
     setTimeout(function () {
       form.hidden = true;
       $("#success-summary").innerHTML = "";
       $("#success-summary").append(parts.join(", ") + " · " + q + " pcs", document.createElement("br"), mail);
-      $("#success-text").textContent = "A manager will reply to " + mail + " within one business day with price, lead time and supply terms.";
+      $("#success-ref").textContent = "Reference " + newRef();
+      $("#success-text").textContent = "A manager replies to " + mail + " within one business day (Mon–Fri, 9:00\u2060–\u206018:00 Kyiv time) with price, lead time and supply terms.";
       success.hidden = false;
       success.focus();
       status.textContent = "Enquiry sent.";
-      submit.disabled = false; submit.removeAttribute("aria-busy"); submitLabel.textContent = "Request price and lead time";
+      submit.disabled = false; submit.removeAttribute("aria-busy"); submitLabel.textContent = "Request a quote";
     }, 1200);
   });
 
@@ -170,7 +189,7 @@
     form.reset(); email.value = keepEmail;
     $$("input", partsBox).slice(1).forEach(function (i) { i.remove(); });
     if (listMode) $("#paste-list").click();
-    partHelper.hidden = true; touched = {};
+    partHelper.hidden = true; touched = {}; qtyHelper.textContent = tubeHint("");
     [[part, partErr], [qty, qtyErr], [email, emailErr]].forEach(function (p) { setError(p[0], p[1], ""); });
     success.hidden = true; form.hidden = false;
     part.focus();
@@ -190,16 +209,44 @@
     });
   });
 
-  /* ---------- Quick request under the hero → carry number and quantity to the form ---------- */
-  $("#quick-form").addEventListener("submit", function (e) {
+  /* ---------- Quick request under the hero → sends directly, confirms in place ---------- */
+  var qForm = $("#quick-form"), qSent = $("#quick-sent");
+  var qFields = [
+    [$("#q-part"), $("#q-part-error"), function (v) { return partMsg(v.trim() ? [v.trim()] : []); }],
+    [$("#q-qty"), $("#q-qty-error"), qtyMsg],
+    [$("#q-email"), $("#q-email-error"), emailMsg]
+  ];
+  var qTouched = false;
+  function qValidate() {
+    var firstBad = null;
+    qFields.forEach(function (f) { var m = f[2](f[0].value); setError(f[0], f[1], m); if (m && !firstBad) firstBad = f[0]; });
+    return firstBad;
+  }
+  qFields.forEach(function (f) {
+    f[0].addEventListener("input", function () { if (qTouched || f[0].getAttribute("aria-invalid")) setError(f[0], f[1], f[2](f[0].value)); });
+  });
+  qForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var qp = $("#q-part").value.trim(), qq = $("#q-qty").value.trim();
-    if (!success.hidden) $("#send-another").click();
-    if (listMode) $("#paste-list").click();
-    if (qp) { part.value = qp; validatePart(); touched.part = true; }
-    if (qq) { qty.value = qq; validateQty(); touched.qty = true; }
-    partHelper.hidden = true;
-    var next = !qp || !MPN.test(qp) ? part : (!qq || !/^\d+$/.test(qq.replace(/\s/g, "")) ? qty : email);
-    scrollToEl($("#enquiry"), next);
+    qTouched = true;
+    var bad = qValidate();
+    if (bad) { bad.focus(); status.textContent = "Please correct the highlighted fields."; return; }
+    var btn = $("#q-submit"), lbl = $(".q-submit-label");
+    btn.disabled = true; btn.setAttribute("aria-busy", "true"); lbl.textContent = "Sending…";
+    status.textContent = "Sending your enquiry…";
+    var mpn = qFields[0][0].value.trim().toUpperCase(), q = qtyNum(qFields[1][0].value), mail = qFields[2][0].value.trim();
+    setTimeout(function () {
+      $("#quick-sent-title").textContent = "Enquiry sent · " + mpn + " · " + q + " pcs";
+      $("#quick-sent-text").textContent = "A manager replies to " + mail + " within one business day. Reference " + newRef() + ".";
+      qForm.hidden = true; qSent.hidden = false; qSent.focus();
+      if (!email.value) email.value = mail;
+      status.textContent = "Enquiry sent.";
+      btn.disabled = false; btn.removeAttribute("aria-busy"); lbl.textContent = "Request a quote";
+    }, 1000);
+  });
+  $("#quick-another").addEventListener("click", function () {
+    var keep = qFields[2][0].value;
+    qForm.reset(); qFields[2][0].value = keep; qTouched = false;
+    qFields.forEach(function (f) { setError(f[0], f[1], ""); });
+    qSent.hidden = true; qForm.hidden = false; qFields[0][0].focus();
   });
 })();

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=9e4dcf78">
+<link rel="stylesheet" href="css/styles.css?v=614e063e">
 <link rel="stylesheet" href="css/motion.css?v=47eca3fa">
 </head>
 <body>
@@ -373,14 +373,29 @@
       </div>
       <div class="field field--q-part">
         <label class="t-strong" for="q-part">Part number *</label>
-        <input class="input" id="q-part" name="part" type="text" placeholder="e.g. SPBW06F-12" autocomplete="off" spellcheck="false">
+        <input class="input" id="q-part" name="part" type="text" placeholder="e.g. SPBW06F-12" autocomplete="off" spellcheck="false" aria-describedby="q-part-error">
+        <p class="field__error" id="q-part-error" hidden></p>
       </div>
       <div class="field field--q-qty">
-        <label class="t-strong" for="q-qty">Qty *</label>
-        <input class="input" id="q-qty" name="qty" type="text" inputmode="numeric" placeholder="e.g. 140" autocomplete="off">
+        <label class="t-strong" for="q-qty">Quantity *</label>
+        <input class="input" id="q-qty" name="qty" type="text" inputmode="numeric" placeholder="e.g. 140" autocomplete="off" aria-describedby="q-qty-error">
+        <p class="field__error" id="q-qty-error" hidden></p>
       </div>
-      <button class="btn btn--primary" type="submit">Get a quote<img class="i18" src="assets/icons/arrow-right.svg" alt=""></button>
+      <div class="field field--q-email">
+        <label class="t-strong" for="q-email">Email *</label>
+        <input class="input" id="q-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" aria-describedby="q-email-error">
+        <p class="field__error" id="q-email-error" hidden></p>
+      </div>
+      <button class="btn btn--primary" type="submit" id="q-submit"><span class="q-submit-label">Request a quote</span><img class="i18" src="assets/icons/arrow-right.svg" alt=""></button>
     </form>
+    <div class="quick__card quick__sent glass" id="quick-sent" hidden tabindex="-1">
+      <img class="quick__sent-icon" src="assets/icons/circle-check.svg" alt="">
+      <div class="quick__intro">
+        <h2 class="t-title" id="quick-sent-title">Enquiry sent</h2>
+        <p class="t-body muted" id="quick-sent-text"></p>
+      </div>
+      <button class="btn btn--secondary" type="button" id="quick-another">Send another part number</button>
+    </div>
   </section>
 
   <!-- 03 / Catalogue · 278:3189 -->
@@ -505,7 +520,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">5 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">1.2 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">$7.55 / pc · 1+</p><p class="label muted">Indicative · excl. VAT &amp; delivery · LCSC ref., Nov 2026</p></div>
+            <div class="price"><p class="t-large">$7.55 / pc · 1+</p><p class="price__note muted">Indicative · excl. VAT and delivery · LCSC, Nov 2026</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06F-05 (opens in a new tab)</span></a>
@@ -635,7 +650,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">12 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">0.5 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">$7.12 / pc · 1+</p><p class="label muted">Indicative · excl. VAT &amp; delivery · LCSC ref., Nov 2026</p></div>
+            <div class="price"><p class="t-large">$7.12 / pc · 1+</p><p class="price__note muted">Indicative · excl. VAT and delivery · LCSC, Nov 2026</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06F-12 (opens in a new tab)</span></a>
@@ -749,7 +764,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">15 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">0.4 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">Price on request</p><p class="label muted">Depends on quantity and supplier batch · reply in 1 business day</p></div>
+            <div class="price"><p class="t-large">Price on request</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06F-15 (opens in a new tab)</span></a>
@@ -876,7 +891,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">5 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">1.2 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">Price on request</p><p class="label muted">Depends on quantity and supplier batch · reply in 1 business day</p></div>
+            <div class="price"><p class="t-large">Price on request</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06G-05 (opens in a new tab)</span></a>
@@ -1046,7 +1061,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">12 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">0.5 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">Price on request</p><p class="label muted">Depends on quantity and supplier batch · reply in 1 business day</p></div>
+            <div class="price"><p class="t-large">Price on request</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06G-12 (opens in a new tab)</span></a>
@@ -1200,7 +1215,7 @@
               <div><dt class="label muted">Output</dt><dd class="t-strong">15 V DC</dd></div>
               <div><dt class="label muted">Current</dt><dd class="t-strong">0.4 A</dd></div>
             </dl>
-            <div class="price"><p class="t-large">Price on request</p><p class="label muted">Depends on quantity and supplier batch · reply in 1 business day</p></div>
+            <div class="price"><p class="t-large">Price on request</p></div>
           </div>
           <div class="card__footer">
             <a class="link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> for SPBW06G-15 (opens in a new tab)</span></a>
@@ -1212,8 +1227,8 @@
 
     <div class="catalogue__note">
       <div class="catalogue__spec">
-        <p class="t-large catalogue__spec-title">SIP8 · Through-hole · 21.8 × 9.2 × 11.1 mm</p>
-        <p class="t-body muted">“Request price” pre-fills the part number — you only add quantity and email. Final price, MOQ and lead time are confirmed in each quote.</p>
+        <p class="t-large catalogue__spec-title">SIP8 · Through-hole · 21.8&nbsp;×&nbsp;9.2&nbsp;×&nbsp;11.1&nbsp;mm</p>
+        <p class="t-body muted">Cards without a figure are priced on request, with a reply in one business day. “Request price” pre-fills the part number — you only add quantity and email. Final price, MOQ and lead time are confirmed in each quote.</p>
       </div>
       <a class="btn btn--secondary" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Read series datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -1223,7 +1238,7 @@
         <h3 class="t-title muted">Not in the catalogue? We source beyond these 6 modules.</h3>
         <p class="t-body muted o80">Send any exact manufacturer part number — a manager checks whether supply is possible.</p>
       </div>
-      <a class="btn btn--primary" href="#enquiry" data-scroll data-focus="part">Send a part number<img class="i18" src="assets/icons/arrow-right.svg" alt=""></a>
+      <a class="btn btn--primary" href="#enquiry" data-scroll data-focus="part">Request a quote<img class="i18" src="assets/icons/arrow-right.svg" alt=""></a>
     </div>
   </section>
 
@@ -1353,7 +1368,7 @@
       <div class="how__steps">
         <ol class="steps">
           <li class="step glass"><p class="label">Step 01</p><h3 class="t-title">Send the part number</h3><p class="t-body muted">Enter the exact manufacturer part number, quantity and your email. Name and company are optional. A manager replies within one business day.</p></li>
-          <li class="step glass"><p class="label">Step 02</p><h3 class="t-title">A manager confirms terms</h3><p class="t-body muted">Supply options, price in USD, packaging, minimum quantity and lead time are sent back. Packaging, markings and lot codes are checked for originality.</p></li>
+          <li class="step glass"><p class="label">Step 02</p><h3 class="t-title">A manager confirms terms</h3><p class="t-body muted">Supply options, price in USD, packaging, minimum quantity and lead time are sent back.</p></li>
           <li class="step glass"><p class="label">Step 03</p><h3 class="t-title">Agree and receive</h3><p class="t-body muted">Once you agree, Partwise organises procurement in China and delivery to Ukraine.</p></li>
         </ol>
       </div>
@@ -1369,11 +1384,11 @@
       </div>
       <p class="t-large muted section-header__aside">Card prices are a guide. The final price, terms and lead time come in your quote.</p>
     </div>
-    <ul class="pillars">
-      <li class="pillar glass"><p class="pillar__kicker label"><span>01</span><span class="muted">Indicative</span></p><h3 class="t-title">Price for 1 pc, as a guide.</h3><p class="t-body muted">Shown in USD, excluding VAT and delivery, with the date and source it was checked against.</p></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>02</span><span class="muted">Volume</span></p><h3 class="t-title">Your quantity, your price.</h3><p class="t-body muted">Price depends on quantity and the current supplier batch. Put your quantity in the enquiry.</p></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>03</span><span class="muted">Quote</span></p><h3 class="t-title">Terms in writing.</h3><p class="t-body muted">Each quote states the price, how long it is held, the minimum quantity and the lead time.</p></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>04</span><span class="muted">Invoice</span></p><h3 class="t-title">Currency and VAT.</h3><p class="t-body muted">Invoice currency and VAT treatment are stated in each quote before you agree to buy.</p></li>
+    <ul class="terms glass">
+      <li class="term"><h3 class="term__title">Price for 1 pc, as a guide.</h3><p class="t-body muted">Shown in USD, excluding VAT and delivery, with the date and source it was checked against.</p></li>
+      <li class="term"><h3 class="term__title">Your quantity, your price.</h3><p class="t-body muted">Price depends on quantity and the current supplier batch. Put your quantity in the enquiry.</p></li>
+      <li class="term"><h3 class="term__title">Terms in writing.</h3><p class="t-body muted">Each quote states the price, how long it is held, the minimum quantity and the lead time.</p></li>
+      <li class="term"><h3 class="term__title">Currency and VAT.</h3><p class="t-body muted">Invoice currency and VAT treatment are stated in each quote before you agree to buy.</p></li>
     </ul>
   </section>
 
@@ -1385,12 +1400,18 @@
       </div>
       <p class="t-large muted section-header__aside">Engineers get exact data, procurement gets clear terms and original parts — in one enquiry.</p>
     </div>
-    <ul class="pillars pillars--why">
-      <li class="pillar glass"><p class="pillar__kicker label"><span>For engineers</span><span class="muted">Specifications</span></p><h3 class="t-title">Exact model. No guesswork.</h3><p class="t-body muted">Full manufacturer part numbers, input ranges and output ratings help you identify the component before you enquire.</p><a class="link pillar__link" href="#catalogue" data-scroll>See the catalogue<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>For engineers</span><span class="muted">Documentation</span></p><h3 class="t-title">Datasheet first. Sign-up never.</h3><p class="t-body muted">Open manufacturer documentation to check dimensions, mounting and operating limits. Fit depends on your device.</p><a class="link pillar__link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Open series datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> (opens in a new tab)</span></a></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>For procurement</span><span class="muted">Supply terms</span></p><h3 class="t-title">Clear terms, confirmed by a manager.</h3><p class="t-body muted">Availability, price in USD, quantity, packaging and lead time are confirmed before you agree to buy.</p><a class="link pillar__link" href="#how" data-scroll>How it works<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></li>
-      <li class="pillar glass"><p class="pillar__kicker label"><span>For procurement</span><span class="muted">Originality</span></p><h3 class="t-title">Original parts, checked.</h3><p class="t-body muted">Factory packaging and MEAN WELL markings are checked, and lot and date codes are recorded for every supply.</p><a class="link pillar__link" href="#faq-original" data-scroll>How we check<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></li>
-    </ul>
+    <div class="audiences">
+      <div class="audience glass">
+        <h3 class="t-title">For engineers</h3>
+        <div class="point"><h4 class="point__title">Exact model. No guesswork.</h4><p class="t-body muted">Full manufacturer part numbers, input ranges and output ratings help you identify the component before you enquire.</p><a class="link point__link" href="#catalogue" data-scroll>See the catalogue<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></div>
+        <div class="point"><h4 class="point__title">Datasheet first. Sign-up never.</h4><p class="t-body muted">Open manufacturer documentation to check dimensions, mounting and operating limits. Fit depends on your device.</p><a class="link point__link" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Open series datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+      <div class="audience glass">
+        <h3 class="t-title">For procurement</h3>
+        <div class="point"><h4 class="point__title">Clear terms, confirmed by a manager.</h4><p class="t-body muted">Availability, price in USD, quantity, packaging and lead time are confirmed before you agree to buy.</p><a class="link point__link" href="#how" data-scroll>How it works<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></div>
+        <div class="point"><h4 class="point__title">Original parts, checked.</h4><p class="t-body muted">Factory packaging and MEAN WELL markings are checked, and lot and date codes are recorded for every supply.</p><a class="link point__link" href="#faq-original" data-scroll>How we check<img class="i16" src="assets/icons/arrow-right.svg" alt=""></a></div>
+      </div>
+    </div>
   </section>
 
   <!-- 06 / FAQ · 278:4158 -->
@@ -1399,7 +1420,7 @@
       <div class="faq__intro glass">
         <h2 class="t-heading" id="faq-title">Before you<br>send a request.</h2>
         <p class="t-body muted">Still unsure? Send the part number anyway — a manager will reply.</p>
-        <a class="btn btn--secondary" href="#enquiry" data-scroll data-focus="part">Contact us</a>
+        <a class="btn btn--secondary" href="#enquiry" data-scroll data-focus="part">Request a quote</a>
       </div>
       <div class="faq__list glass">
         <details class="qa" open><summary class="t-title">What should I include in my enquiry?</summary><p class="t-body muted">The exact manufacturer part number, quantity and your email. Your name and company are optional.</p></details>
@@ -1407,9 +1428,7 @@
         <details class="qa"><summary class="t-title">Can I buy and pay on this website?</summary><p class="t-body muted">No. Purchases are agreed with a manager. The website collects enquiries; it does not confirm orders or process payment.</p></details>
         <details class="qa"><summary class="t-title">How much does delivery cost, and how long does it take?</summary><p class="t-body muted">Pricing and delivery terms are confirmed individually. Until then, lead time is shown as “to be confirmed”.</p></details>
         <details class="qa"><summary class="t-title">Are you an authorized MEAN WELL distributor?</summary><p class="t-body muted">No. Partwise sources MEAN WELL parts through suppliers in China and checks every supply for originality before it ships.</p></details>
-        <details class="qa"><summary class="t-title">Is the price on the card final?</summary><p class="t-body muted">No. It is an indicative price for 1 pc, excluding VAT and delivery. The final price is in your quote.</p></details>
         <details class="qa"><summary class="t-title">What is the minimum quantity?</summary><p class="t-body muted">There is no fixed minimum on the site. Factory packaging is a tube of 14 pcs; the minimum for your order is confirmed in the quote.</p></details>
-        <details class="qa"><summary class="t-title">Do you issue invoices with VAT?</summary><p class="t-body muted">Invoice details and VAT treatment are stated in each quote.</p></details>
         <details class="qa"><summary class="t-title">Can I return parts?</summary><p class="t-body muted">Return terms are stated in each quote before you agree to buy.</p></details>
         <details class="qa"><summary class="t-title">What if my component is not listed?</summary><p class="t-body muted">You can still enquire using its exact part number. A manager will check whether supply is possible.</p></details>
       </div>
@@ -1462,16 +1481,17 @@
             <label class="t-strong" for="name">Name or company (optional)</label>
             <input class="input" id="name" name="name" type="text" placeholder="Your name or company" autocomplete="organization">
           </div>
-          <button class="btn btn--primary form__submit" type="submit" id="submit"><span class="form__submit-label">Request price and lead time</span><img class="i18" src="assets/icons/arrow-right.svg" alt=""></button>
-          <p class="t-body muted" id="form-note">Packaging, markings and lot codes are checked for every supply. An enquiry is not a confirmed order; no payment on this website.</p>
+          <button class="btn btn--primary form__submit" type="submit" id="submit"><span class="form__submit-label">Request a quote</span><img class="i18" src="assets/icons/arrow-right.svg" alt=""></button>
+          <p class="t-body muted" id="form-note">An enquiry is not a confirmed order; no payment on this website. By sending, you agree to the <a class="link link--inline" href="#">Privacy policy</a>.</p>
         </form>
 
         <div class="success" id="success" hidden tabindex="-1" aria-live="polite">
-          <h3 class="success__title">Enquiry sent</h3>
+          <div class="success__head"><img class="success__icon" src="assets/icons/circle-check.svg" alt=""><h3 class="success__title">Enquiry sent</h3></div>
+          <p class="label muted" id="success-ref"></p>
           <p class="success__summary" id="success-summary"></p>
           <p class="t-body muted o85" id="success-text"></p>
-          <p><button type="button" class="link t-strong" id="send-another">Send another part number</button></p>
-          <p class="t-body muted">Packaging, markings and lot codes are checked for every supply. An enquiry is not a confirmed order; no payment on this website.</p>
+          <p><button type="button" class="btn btn--secondary" id="send-another">Send another part number</button></p>
+          <p class="t-body muted">An enquiry is not a confirmed order; no payment on this website.</p>
         </div>
         <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
       </div>
@@ -1504,6 +1524,6 @@
 
 <script src="js/scatter-data.js?v=17368111"></script>
 <script src="js/scatter.js?v=dca12531"></script>
-<script src="js/main.js?v=d340c8d3"></script>
+<script src="js/main.js?v=ddf51a0e"></script>
 </body>
 </html>
