@@ -235,7 +235,9 @@
     status.textContent = "Sending your enquiry…";
     var mpn = qFields[0][0].value.trim().toUpperCase(), q = qtyNum(qFields[1][0].value), mail = qFields[2][0].value.trim();
     setTimeout(function () {
-      $("#quick-sent-title").textContent = "Enquiry sent · " + mpn + " · " + q + " pcs";
+      var qTitle = $("#quick-sent-title"), qWhat = document.createElement("span");
+      qWhat.className = "nowrap"; qWhat.textContent = mpn + " · " + q + " pcs";
+      qTitle.textContent = "Enquiry sent · "; qTitle.appendChild(qWhat);
       $("#quick-sent-text").textContent = "A manager replies to " + mail + " within one business day. Reference " + newRef() + ".";
       qForm.hidden = true; qSent.hidden = false; qSent.focus();
       if (!email.value) email.value = mail;
