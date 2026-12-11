@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=b66c3623">
+<link rel="stylesheet" href="css/styles.css?v=9e4dcf78">
 <link rel="stylesheet" href="css/motion.css?v=47eca3fa">
 </head>
 <body>
@@ -39,7 +39,6 @@
   <div class="hero__stage">
     <div class="hero__shadow" aria-hidden="true"></div>
     <div class="hero__illus" data-n="278_2862"><!--SVG:hero--></div>
-    <p class="eyebrow hero__eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Electronic component sourcing</span></p>
     <h1 class="hero__title" id="hero-title">The right part. Sourced clearly.</h1>
     <div class="hero__actions">
       <a class="btn btn--primary btn--glass" href="#catalogue" data-scroll>Browse components<img class="i18" src="assets/icons/arrow-right.svg" alt=""></a>
@@ -83,7 +82,6 @@
   <section class="section catalogue" id="catalogue" aria-labelledby="catalogue-title">
     <div class="section-header">
       <div class="section-header__left">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Catalogue</span></p>
         <h2 class="t-heading" id="catalogue-title">Six models.<br>Pick by input and output.</h2>
       </div>
       <p class="t-large muted section-header__aside">MEAN WELL SPBW06 — isolated DC/DC converters for PCB mounting. Supplied to order.</p>
@@ -204,7 +202,10 @@
     </div>
 
     <div class="catalogue__note">
-      <p class="t-body muted">SIP8 · Through-hole · 21.8 × 9.2 × 11.1 mm. “Request price” pre-fills the part number — you only add quantity and email. Final price, MOQ and lead time are confirmed in each quote.</p>
+      <div class="catalogue__spec">
+        <p class="t-large catalogue__spec-title">SIP8 · Through-hole · 21.8 × 9.2 × 11.1 mm</p>
+        <p class="t-body muted">“Request price” pre-fills the part number — you only add quantity and email. Final price, MOQ and lead time are confirmed in each quote.</p>
+      </div>
       <a class="btn btn--secondary" href="https://www.meanwell.com/Upload/PDF/SPBW06/SPBW06-SPEC.PDF" target="_blank" rel="noopener">Read series datasheet<img class="i16" src="assets/icons/arrow-up-right.svg" alt=""><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
 
@@ -234,7 +235,6 @@
   <section class="section how" id="how" aria-labelledby="how-title">
     <div class="section-header">
       <div class="section-header__left">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>How it works</span></p>
         <h2 class="t-heading" id="how-title">From part number<br>to a supply proposal.</h2>
       </div>
     </div>
@@ -249,16 +249,15 @@
           <li class="step glass"><p class="label">Step 02</p><h3 class="t-title">A manager confirms terms</h3><p class="t-body muted">Supply options, price in USD, packaging, minimum quantity and lead time are sent back. Packaging, markings and lot codes are checked for originality.</p></li>
           <li class="step glass"><p class="label">Step 03</p><h3 class="t-title">Agree and receive</h3><p class="t-body muted">Once you agree, Partwise organises procurement in China and delivery to Ukraine.</p></li>
         </ol>
-        <p class="t-body muted">An enquiry starts a conversation. It does not reserve stock or confirm a purchase.</p>
       </div>
     </div>
+    <p class="t-body muted how__note">An enquiry starts a conversation. It does not reserve stock or confirm a purchase.</p>
   </section>
 
   <!-- 05 / Pricing & terms · 278:5209 -->
   <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="section-header">
       <div class="section-header__left">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Pricing &amp; terms</span></p>
         <h2 class="t-heading" id="pricing-title">How pricing<br>works.</h2>
       </div>
       <p class="t-large muted section-header__aside">Card prices are a guide. The final price, terms and lead time come in your quote.</p>
@@ -275,7 +274,6 @@
   <section class="section why" id="why" aria-labelledby="why-title">
     <div class="section-header">
       <div class="section-header__left">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Why Partwise</span></p>
         <h2 class="t-heading" id="why-title">Why enquire<br>with Partwise.</h2>
       </div>
       <p class="t-large muted section-header__aside">Engineers get exact data, procurement gets clear terms and original parts — in one enquiry.</p>
@@ -292,22 +290,21 @@
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="faq__row">
       <div class="faq__intro glass">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Common questions</span></p>
         <h2 class="t-heading" id="faq-title">Before you<br>send a request.</h2>
         <p class="t-body muted">Still unsure? Send the part number anyway — a manager will reply.</p>
         <a class="btn btn--secondary" href="#enquiry" data-scroll data-focus="part">Contact us</a>
       </div>
-      <div class="faq__list">
-        <details class="qa glass" open><summary class="t-title">What should I include in my enquiry?</summary><p class="t-body muted">The exact manufacturer part number, quantity and your email. Your name and company are optional.</p></details>
-        <details class="qa glass" open id="faq-original"><summary class="t-title">How do I know the parts are original?</summary><p class="t-body muted">We check factory packaging and MEAN WELL markings against the datasheet and record lot and date codes for every supply. You receive them with the order documents.</p></details>
-        <details class="qa glass" open><summary class="t-title">Can I buy and pay on this website?</summary><p class="t-body muted">No. Purchases are agreed with a manager. The website collects enquiries; it does not confirm orders or process payment.</p></details>
-        <details class="qa glass" open><summary class="t-title">How much does delivery cost, and how long does it take?</summary><p class="t-body muted">Pricing and delivery terms are confirmed individually. Until then, lead time is shown as “to be confirmed”.</p></details>
-        <details class="qa glass" open><summary class="t-title">Are you an authorized MEAN WELL distributor?</summary><p class="t-body muted">No. Partwise sources MEAN WELL parts through suppliers in China and checks every supply for originality before it ships.</p></details>
-        <details class="qa glass" open><summary class="t-title">Is the price on the card final?</summary><p class="t-body muted">No. It is an indicative price for 1 pc, excluding VAT and delivery. The final price is in your quote.</p></details>
-        <details class="qa glass" open><summary class="t-title">What is the minimum quantity?</summary><p class="t-body muted">There is no fixed minimum on the site. Factory packaging is a tube of 14 pcs; the minimum for your order is confirmed in the quote.</p></details>
-        <details class="qa glass" open><summary class="t-title">Do you issue invoices with VAT?</summary><p class="t-body muted">Invoice details and VAT treatment are stated in each quote.</p></details>
-        <details class="qa glass" open><summary class="t-title">Can I return parts?</summary><p class="t-body muted">Return terms are stated in each quote before you agree to buy.</p></details>
-        <details class="qa glass" open><summary class="t-title">What if my component is not listed?</summary><p class="t-body muted">You can still enquire using its exact part number. A manager will check whether supply is possible.</p></details>
+      <div class="faq__list glass">
+        <details class="qa" open><summary class="t-title">What should I include in my enquiry?</summary><p class="t-body muted">The exact manufacturer part number, quantity and your email. Your name and company are optional.</p></details>
+        <details class="qa" id="faq-original"><summary class="t-title">How do I know the parts are original?</summary><p class="t-body muted">We check factory packaging and MEAN WELL markings against the datasheet and record lot and date codes for every supply. You receive them with the order documents.</p></details>
+        <details class="qa"><summary class="t-title">Can I buy and pay on this website?</summary><p class="t-body muted">No. Purchases are agreed with a manager. The website collects enquiries; it does not confirm orders or process payment.</p></details>
+        <details class="qa"><summary class="t-title">How much does delivery cost, and how long does it take?</summary><p class="t-body muted">Pricing and delivery terms are confirmed individually. Until then, lead time is shown as “to be confirmed”.</p></details>
+        <details class="qa"><summary class="t-title">Are you an authorized MEAN WELL distributor?</summary><p class="t-body muted">No. Partwise sources MEAN WELL parts through suppliers in China and checks every supply for originality before it ships.</p></details>
+        <details class="qa"><summary class="t-title">Is the price on the card final?</summary><p class="t-body muted">No. It is an indicative price for 1 pc, excluding VAT and delivery. The final price is in your quote.</p></details>
+        <details class="qa"><summary class="t-title">What is the minimum quantity?</summary><p class="t-body muted">There is no fixed minimum on the site. Factory packaging is a tube of 14 pcs; the minimum for your order is confirmed in the quote.</p></details>
+        <details class="qa"><summary class="t-title">Do you issue invoices with VAT?</summary><p class="t-body muted">Invoice details and VAT treatment are stated in each quote.</p></details>
+        <details class="qa"><summary class="t-title">Can I return parts?</summary><p class="t-body muted">Return terms are stated in each quote before you agree to buy.</p></details>
+        <details class="qa"><summary class="t-title">What if my component is not listed?</summary><p class="t-body muted">You can still enquire using its exact part number. A manager will check whether supply is possible.</p></details>
       </div>
     </div>
   </section>
@@ -316,11 +313,10 @@
   <section class="section enquiry" id="enquiry" aria-labelledby="enquiry-title">
     <div class="enquiry__card glass">
       <div class="enquiry__left">
-        <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Get in touch</span></p>
         <h2 class="t-display" id="enquiry-title">Have a part<br>number in mind?</h2>
         <p class="t-large muted">Send the part number and quantity. A manager replies within one business day with price, lead time and supply terms.</p>
         <div class="direct">
-          <p class="eyebrow"><span class="eyebrow__slash" aria-hidden="true">/</span><span>Prefer to talk?</span></p>
+          <p class="t-strong direct__title">Prefer to talk?</p>
           <a class="link" href="mailto:sales@partwise.com.ua">sales@partwise.com.ua</a>
           <a class="link" href="tel:+380440000000">+380 44 000 00 00</a>
           <a class="link" href="https://t.me/partwise_sales" target="_blank" rel="noopener">Telegram · @partwise_sales</a>
